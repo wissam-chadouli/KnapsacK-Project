@@ -7,16 +7,15 @@
 #include "donnees.h"
 #include "glouton.h"
 
-// --------- reglages ---------
 static const double DUREE_MIN_MESURE = 0.005;  // on repete l'algo pendant au moins 5 ms
 static const int    REPS_MIN = 5, REPS_MAX = 100000;
 static const int    N_SOLUTIONS_DETAIL = 30;   // on ecrit le detail des solutions si n <= 30
 static const int    LISTE_N[] = { 10, 20, 30, 50, 75, 100, 150, 250, 400,
                                   650, 1000, 1600, 2500, 4000, 10000 };
 
-static volatile double puits = 0.0;   // empeche le compilateur de supprimer les appels mesures
+static volatile double puits = 0.0;
 
-// Temps moyen (en secondes) d'UNE execution de glouton(). Le chargement des fichiers est exclu.
+// Temps moyen d'une execution de glouton()
 static double mesurer(const std::vector<Item>& items, double W, Strategie s) {
     typedef std::chrono::steady_clock horloge;
     int reps = 0;
@@ -32,7 +31,6 @@ static double mesurer(const std::vector<Item>& items, double W, Strategie s) {
 }
 
 // Test sur l'exemple fait a la main : W=10, A(5,10) B(4,40) C(6,30) D(3,50)
-// attendu : valeur_max = 105, poids_min = 96, ratio_max = 105
 static bool testExemple() {
     std::vector<Item> v;
     double poids[4]  = { 5, 4, 6, 3 };
@@ -92,9 +90,8 @@ int main(int argc, char** argv) {
                 res[s]   = glouton(in.items, in.capacite, (Strategie)s);
                 temps[s] = mesurer(in.items, in.capacite, (Strategie)s);
             }
-            double ref = res[RATIO_MAX].valeur;     // le ratio est optimal : c'est notre reference
+            double ref = res[RATIO_MAX].valeur;     // le ratio est optimal 
 
-            // verifications
             for (int s = 0; s < 3; ++s) {
                 if (res[s].valeur > ref + 1e-6 * (1 + ref) ||
                     res[s].poidsPris > in.capacite + 1e-6 * (1 + in.capacite)) {
