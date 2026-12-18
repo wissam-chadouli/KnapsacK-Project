@@ -6,9 +6,7 @@
 #include <fstream>
 #include <unordered_map>
 
-// ---------- petits outils de lecture ----------
-
-// enleve espaces, \r, \n, guillemets et le BOM UTF-8 eventuel
+// enleve espaces, \r, \n, guillemets 
 static std::string nettoyer(std::string s) {
     if (s.size() >= 3 && (unsigned char)s[0] == 0xEF &&
         (unsigned char)s[1] == 0xBB && (unsigned char)s[2] == 0xBF)
@@ -42,13 +40,12 @@ static std::vector<std::string> decouper(const std::string& ligne, char sep) {
     return champs;
 }
 
-// Excel en francais ecrit souvent ';' comme separateur et ',' comme virgule decimale
 static char detecterSeparateur(const std::string& entete) {
     return (entete.find(';') != std::string::npos) ? ';' : ',';
 }
 
 static double versDouble(std::string s, char sep) {
-    if (sep == ';')                       // virgule decimale possible
+    if (sep == ';')                      
         for (size_t i = 0; i < s.size(); ++i) if (s[i] == ',') s[i] = '.';
     return std::atof(s.c_str());
 }
@@ -59,7 +56,6 @@ static int trouverColonne(const std::vector<std::string>& entete, const std::str
     return -1;
 }
 
-// essaie base+".csv", base, base+".txt"
 static bool ouvrir(std::ifstream& f, const std::string& base, std::string& tente) {
     const char* ext[3] = { ".csv", "", ".txt" };
     for (int i = 0; i < 3; ++i) {
@@ -71,7 +67,7 @@ static bool ouvrir(std::ifstream& f, const std::string& base, std::string& tente
     return false;
 }
 
-// ---------- chargement d'un dossier ----------
+// chargement d'un dossier
 
 bool chargerDossier(const std::string& racine, int n,
                     std::vector<Instance>& instances, std::string& erreur) {
@@ -133,7 +129,7 @@ bool chargerDossier(const std::string& racine, int n,
         in.n        = (iN >= 0)   ? (int)versDouble(c[iN], sep) : 0;
         in.replicat = (iRep >= 0) ? (int)versDouble(c[iRep], sep) : 0;
         in.capacite = versDouble(c[iCap], sep);
-        in.items.swap(parInstance[in.id]);   // deplace les items sans les copier
+        in.items.swap(parInstance[in.id]); 
         if (in.n == 0) in.n = (int)in.items.size();
         instances.push_back(in);
     }
