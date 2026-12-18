@@ -3,7 +3,6 @@
 #include <algorithm>
 
 // Trois criteres de tri. En cas d'egalite on departage par l'indice,
-// pour que le resultat soit toujours le meme (deterministe).
 static bool parValeur(const Item& a, const Item& b) {
     if (a.valeur != b.valeur) return a.valeur > b.valeur;   // decroissant
     return a.index < b.index;
@@ -26,7 +25,7 @@ const char* nomStrategie(Strategie s) {
 }
 
 ResultatGlouton glouton(const std::vector<Item>& items, double W, Strategie s) {
-    // 1) copie + tri selon la strategie : O(n log n)
+    // 1) copie + tri selon la strategie 
     std::vector<Item> t(items);
     switch (s) {
         case VALEUR_MAX: std::sort(t.begin(), t.end(), parValeur); break;
@@ -34,7 +33,7 @@ ResultatGlouton glouton(const std::vector<Item>& items, double W, Strategie s) {
         default:         std::sort(t.begin(), t.end(), parRatio);  break;
     }
 
-    // 2) remplissage dans cet ordre : O(n)
+    // 2) remplissage dans cet ordre 
     ResultatGlouton r;
     r.valeur = 0.0;
     r.poidsPris = 0.0;
