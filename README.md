@@ -50,7 +50,12 @@ Linux x86-64, AMD EPYC 9V74, g++ 14.2.0. Le chronométrage comprend les mises à
 
 ## Partie B : programmation dynamique (`B_dp/`)
 
+Top-Down (récursion avec mémoïsation) et Bottom-Up (tabulation), avec reconstruction des objets choisis. Détails, compilation et résultats : [B_dp/README.md](B_dp/README.md).
 
+* Code : [programme principal](B_dp/dp_main.cpp), [algorithmes](B_dp/dp_algos.cpp), [lecture des données](B_dp/dp_donnees.cpp)
+* Lanceur et graphes : [lancer_dp.py](B_dp/lancer_dp.py), [graphe_dp.py](B_dp/graphe_dp.py)
+* Résultats : [par instance](B_dp/resultats_dp.csv) et [par taille](B_dp/synthese_dp.csv)
+* Graphes : [temps moyens](B_dp/graphe_dp_temps.png) et [temps selon (n+1)(W+1)](B_dp/graphe_dp_nW.png)
 
 ## Partie C : knapsack fractionnaire (`C_glouton/`)
 
