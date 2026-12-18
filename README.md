@@ -82,4 +82,4 @@ Le programme teste d'abord l'exemple de capacité 10 (attendu : S1 = 105, S2 = 9
 
 ## Rapport
 
-Le rapport complet est le PDF à la racine : 
+Le rapport complet est le PDF à la racine : Rapport Knapsack algo.docx-3.pdf
